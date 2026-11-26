@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d26">
+  <title>Technical Resume Builder</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <span class="brand"><span class="mark" aria-hidden="true">R</span> Technical Resume Builder</span>
+      <span id="mode" class="mode">Checking mode…</span>
+    </div>
+  </header>
+  <main>
+    <ol class="progress" aria-label="Resume workflow">
+      <li id="step-1" aria-current="step"><span>1</span> Template</li>
+      <li id="step-2"><span>2</span> Resume and role</li>
+      <li id="step-3"><span>3</span> Confirm details</li>
+      <li id="step-4"><span>4</span> Review &amp; export</li>
+    </ol>
+    <div id="error" class="notice" role="alert" hidden></div>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h1 id="gallery-title" tabindex="-1">Choose your resume template</h1>
+      <p class="gallery-copy">Compare the same sample resume across five layouts.</p>
+      <div class="gallery-controls">
+        <fieldset class="palette" id="accent-picker">
+          <legend>Accent color</legend>
+          <div class="palette-options">
+            <label><input type="radio" name="accent" value="default" checked><span>Template default</span></label>
+            <label data-accent="navy"><input type="radio" name="accent" value="navy"><span>Navy</span></label>
+            <label data-accent="teal"><input type="radio" name="accent" value="teal"><span>Teal</span></label>
+            <label data-accent="copper"><input type="radio" name="accent" value="copper"><span>Copper</span></label>
+            <label data-accent="plum"><input type="radio" name="accent" value="plum"><span>Plum</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <fieldset class="template-picker" id="template-picker">
+        <legend class="visually-hidden">Resume template</legend>
+        <div class="template-options">
+          <label class="template-option">
+            <input type="radio" name="template" value="classic" checked>
+            <span class="template-sample" aria-hidden="true"><span class="preview sample-page" data-template="classic"></span></span>
+            <span class="template-caption"><strong>Classic</strong><small>Traditional layout</small></span>
+          </label>
+          <label class="template-option">
+            <input type="radio" name="template" value="modern">
+            <span class="template-sample" aria-hidden="true"><span class="preview sample-page" data-template="modern"></span></span>
+            <span class="template-caption"><strong>Modern</strong><small>Blue accents, centered name</small></span>
+          </label>
+          <label class="template-option">
+            <input type="radio" name="template" value="compact">
+            <span class="template-sample" aria-hidden="true"><span class="preview sample-page" data-template="compact"></span></span>
+            <span class="template-caption"><strong>Compact</strong><small>Tighter spacing</small></span>
+          </label>
+          <label class="template-option">
+            <input type="radio" name="template" value="executive">
+            <span class="template-sample" aria-hidden="true"><span class="preview sample-page" data-template="executive"></span></span>
+            <span class="template-caption"><strong>Executive</strong><small>Bold header, ruled sections</small></span>
+          </label>
+          <label class="template-option">
+            <input type="radio" name="template" value="studio">
+            <span class="template-sample" aria-hidden="true"><span class="preview sample-page" data-template="studio"></span></span>
+            <span class="template-caption"><strong>Studio</strong><small>Open layout, color markers</small></span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button id="use-template" class="button primary" type="button">Use Classic template</button>
+      </div>
+    </section>
+    <section id="inputs" aria-labelledby="inputs-title" hidden>
+      <div class="section-top">
+        <h2 id="inputs-title" tabindex="-1">Resume and job description</h2>
+        <button id="sample" class="button secondary" type="button">Load example</button>
+      </div>
+      <div class="columns">
+        <div class="card">
+          <div class="field-heading">
+            <label class="field-label" for="resume">Your current resume</label>
+            <label class="upload" for="file">Import file</label>
+            <input id="file" class="visually-hidden" type="file" accept=".pdf,.docx,.txt" aria-label="Import resume file">
+          </div>
+          <textarea id="resume" maxlength="24000" placeholder="Paste your resume here…" aria-describedby="file-help"></textarea>
+          <p class="hint" id="file-help">Word, text-based PDF, or TXT · Up to 5 MB</p>
+        </div>
+        <div class="card">
+          <div class="field-heading"><label class="field-label" for="job">Target job description</label></div>
+          <textarea id="job" maxlength="16000" placeholder="Paste the responsibilities and requirements from the job posting…"></textarea>
+          <p class="hint">Include the role title and key requirements.</p>
+        </div>
+      </div>
+      <label id="consent-row" class="consent" hidden>
+        <input type="checkbox" id="consent">
+        <span>I agree to send the resume, job description, and interview answers to OpenAI for processing.</span>
+      </label>
+      <div class="actions apart">
+        <button id="back-gallery" class="button secondary" type="button">Back to templates</button>
+        <button id="ask" class="button primary" type="button" disabled>Generate questions <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <section id="interview" aria-labelledby="interview-title" hidden>
+      <h2 id="interview-title" tabindex="-1">Confirm your experience</h2>
+      <p class="section-copy">Share details you can verify. You can leave any answer blank.</p>
+      <div class="card" id="questions"></div>
+      <div class="actions apart">
+        <button id="back-inputs" class="button secondary" type="button">Back to inputs</button>
+        <button id="draft-button" class="button primary" type="button">Create draft <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <section id="review" aria-labelledby="review-title" hidden>
+      <div class="section-top">
+        <div>
+          <h2 id="review-title" tabindex="-1">Review your draft</h2>
+          <p class="section-copy">Check that every claim is accurate before downloading.</p>
+        </div>
+        <button id="change-design" class="button secondary" type="button">Change template or color</button>
+      </div>
+      <div class="columns review-columns">
+        <div class="card">
+          <label class="field-label" for="draft">Resume editor</label>
+          <textarea id="draft" class="editor" maxlength="30000" aria-describedby="format-help"></textarea>
+          <p class="hint" id="format-help"><code>##</code> Section heading · <code>###</code> Role heading · <code>-</code> Bullet</p>
+        </div>
+        <div>
+          <div class="card notes" id="notes-card" hidden>
+            <h3>Review notes</h3>
+            <ul id="notes"></ul>
+          </div>
+          <div class="card preview-wrap">
+            <h3>Resume preview</h3>
+            <div id="preview" class="preview" data-template="classic" data-accent="default"></div>
+          </div>
+        </div>
+      </div>
+      <div class="actions apart">
+        <button id="back-interview" class="button secondary" type="button">Back to questions</button>
+        <div class="downloads">
+          <button class="button secondary export" data-format="docx" type="button">Download Word</button>
+          <button class="button primary export" data-format="pdf" type="button">Download PDF</button>
+        </div>
+      </div>
+    </section>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
